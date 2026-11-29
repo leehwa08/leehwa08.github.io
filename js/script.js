@@ -1,227 +1,200 @@
-$(document).ready(function () {
-	$('html').removeClass('no-script');
+document.addEventListener('DOMContentLoaded', function () {
+	const header = document.querySelector('header');
+	const menuButton = header.querySelector('.btn-menu');
+	const mobileMenu = window.matchMedia('(max-width: 768px)');
 
-	// 디바이스 체크
-	deviceCheck();
-	$(window).resize(function(){
-		deviceCheck();
-	});
-
-	function deviceCheck(){
-		var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ? true : false;
-
-		if(!isMobile) {
-			$('body').removeClass('mobile').addClass('pc');
-		}else{
-			$('body').removeClass('pc').addClass('mobile');
-		}
-	}	
-
-	// AOS
-	AOS.init();
-	
-	// HEADER
-	var pageName = $('body').data('page-name');
-
-	$('.gnb-box ul').find('a').each(function () {
-		if ($(this).find('span').text() == pageName) {
-			$(this).addClass('active');
-		}
-	});
-
-	$('.btn-menu').on('click', function () {
-		if (!$('header').hasClass('on')) {
-			$('header').addClass('on');
-			setTimeout(function () {
-				$('header').addClass('menu-show');
-			}, 500);
-			$('.gnb-box').fadeIn();
-		} else {
-			$('header').removeClass('menu-show');
-			setTimeout(function () {
-				$('header').removeClass('on');
-			}, 500);
-		}
-	});
-
-	// MAIN
-	if ($('body').hasClass('main')) {
-		var $greetingBox = $('.greeting-box');
-		var txtLeng = $greetingBox.find('p').length;
-
-		$('.floating-box, .con-title').addClass('on');
-		
-		for (let i = 0; i < txtLeng; i++) {
-			let timer = 1500;
-
-			setTimeout(function () {
-				//$greetingBox.find('p').removeClass('on');
-				$greetingBox.find('p').eq(i).addClass('on');
-			}, timer * i);
-
-			if (i === txtLeng - 1) {
-				setTimeout(function () {
-					$greetingBox.find('p').eq(i).addClass('end');
-					$('.floating-box, .con-title').removeClass('on');
-				}, timer * i + 1000);
-			}
-		};
-
-		document.body.addEventListener("mousemove", evt => {
-			const mouseX = evt.clientX;
-			const mouseY = evt.clientY;
-			
-			gsap.set(".cursor", {
-				x: mouseX,
-				y: mouseY
-			});
-			
-			gsap.to(".shape", {
-				x: mouseX,
-				y: mouseY,
-				stagger: -0.1
-			});
-		});
-		
+	function setMenu(open) {
+		header.classList.toggle('menu-show', open);
+		menuButton.setAttribute('aria-expanded', String(open));
+		menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 	}
 
-	// WORKS
-	if ($('#wrap').has('#work').length > 0) {
-		// 리스트의 첫번째 요소, 마지막 요소 클래스 부여
-		$('.list-anchor').parents('li').each(function () {
-			if ($(this).is(':first-of-type')) {
-				$(this).find('.popup-box').addClass('first');
-			} else if ($(this).is(':last-of-type')) {
-				$(this).find('.popup-box').addClass('last');
+	menuButton.addEventListener('click', function () {
+		setMenu(menuButton.getAttribute('aria-expanded') === 'false');
+	});
+	header.querySelector('.gnb-box').addEventListener('click', function (event) {
+		if (mobileMenu.matches && event.target.closest('a')) setMenu(false);
+	});
+	header.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && header.classList.contains('menu-show')) {
+			setMenu(false);
+			menuButton.focus();
+		}
+	});
+	mobileMenu.addEventListener('change', function () { setMenu(false); });
+
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const video = document.querySelector('#bgVideo');
+	if (video) {
+		const toggle = document.querySelector('.video-toggle');
+		let pausedByUser = false;
+
+		function syncVideoButton() {
+			toggle.textContent = video.paused ? '영상 재생' : '영상 일시정지';
+		}
+
+		function updateVideoMode() {
+			const canPlay = !mobileMenu.matches && !reducedMotion.matches;
+			toggle.hidden = !canPlay;
+
+			if (!canPlay) {
+				video.pause();
+				if (video.hasAttribute('src')) {
+					video.removeAttribute('src');
+					video.load();
+				}
+				return;
 			}
+
+			if (!video.hasAttribute('src')) video.src = video.dataset.src;
+			if (!pausedByUser) video.play().catch(syncVideoButton);
+		}
+
+		video.addEventListener('play', syncVideoButton);
+		video.addEventListener('pause', syncVideoButton);
+		toggle.addEventListener('click', function () {
+			pausedByUser = !video.paused;
+			if (pausedByUser) video.pause();
+			else video.play().catch(syncVideoButton);
+		});
+		mobileMenu.addEventListener('change', updateVideoMode);
+		reducedMotion.addEventListener('change', updateVideoMode);
+		updateVideoMode();
+	}
+
+	if (window.AOS) {
+		AOS.init({ disable: function () { return reducedMotion.matches; } });
+	} else {
+		document.querySelectorAll('[data-aos]').forEach(element => element.removeAttribute('data-aos'));
+	}
+
+	const cards = Array.from(document.querySelectorAll('#work .list-anchor'));
+	const dialogs = cards.map(card => document.getElementById(card.getAttribute('aria-controls')));
+	let opener;
+	let currentDialog;
+	let previewTimer;
+
+	function showProject(index) {
+		const previousDialog = currentDialog;
+		const dialog = dialogs[index];
+		clearTimeout(previewTimer);
+		currentDialog = dialog;
+		if (previousDialog) previousDialog.close();
+		dialog.showModal();
+		document.body.classList.add('over-hidden');
+		dialog.querySelector('.pop-con-box').scrollTop = 0;
+
+		if (window.jQuery && !reducedMotion.matches) {
+			previewTimer = setTimeout(function () { mockupScrolling(jQuery(dialog)); }, 500);
+		}
+	}
+
+	dialogs.forEach(function (dialog, index) {
+		const prev = dialog.querySelector('.btn-popup-prev');
+		const next = dialog.querySelector('.btn-popup-next');
+		const close = dialog.querySelector('.btn-popup-close');
+		prev.disabled = index === 0;
+		next.disabled = index === dialogs.length - 1;
+		prev.addEventListener('click', function () { showProject(index - 1); });
+		next.addEventListener('click', function () { showProject(index + 1); });
+		close.addEventListener('click', function () { dialog.close(); });
+
+		cards[index].addEventListener('click', function () {
+			opener = cards[index];
+			showProject(index);
 		});
 
-		// 리스트 클릭 시 팝업 열기
-		$('.list-anchor').on('click', function (e) {
-				var $popupBox = $(this).next('.popup-box');
-				var mediaBoolean;
-
-				if ($('body').hasClass('pc')) {
-					mediaBoolean = true;
-				} else if($('body').hasClass('mobile')) {
-					// 디바이스에서는 클릭시 text박스 먼저 출력하기 위해 클래스 부여
-
-					if($(this).hasClass('mo-click')) {
-						$(this).removeClass('mo-click');
-						mediaBoolean = true;
-					} else {
-						$(this).addClass('mo-click');
-						mediaBoolean = false;
-					}
-				}
-
-				e.preventDefault();
-
-				if (mediaBoolean == true) {
-					$('body').addClass('over-hidden');
-					$('.popup-box').hide();
-					$popupBox.addClass('open').fadeIn(200);
-					setTimeout(function(){
-						mockupScrolling($popupBox);
-					}, 500);
-				}
+		dialog.addEventListener('close', function () {
+			if (window.jQuery) jQuery(dialog).find('.pop-img-box > div > div').stop().scrollTop(0);
+			if (currentDialog !== dialog || dialog.open) return;
+			clearTimeout(previewTimer);
+			currentDialog = undefined;
+			document.body.classList.remove('over-hidden');
+			opener.focus();
 		});
 
-		// 팝업 닫기 버튼 클릭 시 팝업 닫기
-		$('.popup-box').find('.btn-popup-close').on('click', function () {
-			var $popupBox = $(this).parents('.popup-box');
+		dialog.addEventListener('keydown', keepFocusInDialog);
+	});
 
-			$popupBox.removeClass('open').fadeOut(200);
-			$('body').removeClass('over-hidden');
-		});
+	function keepFocusInDialog(event) {
+		const dialog = event.currentTarget;
+		if (event.key !== 'Tab') return;
+		const focusable = Array.from(dialog.querySelectorAll('a[href], button:not(:disabled), [tabindex="0"]'))
+			.filter(element => element.getClientRects().length > 0);
+		const first = focusable[0];
+		const last = focusable[focusable.length - 1];
+		if (event.shiftKey && document.activeElement === first) {
+			event.preventDefault();
+			last.focus();
+		} else if (!event.shiftKey && document.activeElement === last) {
+			event.preventDefault();
+			first.focus();
+		}
+	}
 
-		// 팝업박스 내 이전, 다음 버튼 클릭 시 팝업 이동
-		$('.popup-box').find('.navi-box button').on('click', function (e) {
-			var $parentsLi = $(this).parents('li');
-			var $popupBox = $(this).parents('.popup-box');
-			var $clickBox;
+	function mockupScrolling(param) {
+		var $box = param;
+		var moImgHeight = $box.find('.pop-img-box .mo img').height();
+		var calcMoHeight = Math.ceil(moImgHeight / 100) * 100;
+		//var timer = 2000;
+		var timer = parseInt(calcMoHeight * 2.25);
 
-			$(this).parents('ul').addClass('navigator');
+		$box.find('.pop-img-box > div').each(function () {
+			var boxHeight = $(this).height();
+			var imgHeight = $(this).find('img').height();
+			var scrollHeight = imgHeight - boxHeight;
 
-			if ($(this).hasClass('btn-popup-prev')) {
-				$clickBox = $(this).parents('li').prev().find('.popup-box');
-				if ($popupBox.hasClass('first')) {
-					e.preventDefault();
-				} else {
-					$popupBox.find('.btn-popup-close').trigger('click');
-					$parentsLi.prev('li').find('.popup-box').addClass('open').show();
-				}
+			if (!$box.prop('open')) {
+				$(this).children('div').finish();
+				$(this).children('div').scrollTop(0);
 			} else {
-				$clickBox = $(this).parents('li').next().find('.popup-box');
-				if ($popupBox.hasClass('last')) {
-					e.preventDefault();
-				} else {
-					$popupBox.find('.btn-popup-close').trigger('click');
-					$parentsLi.next('li').find('.popup-box').addClass('open').show();
-				}
+				$(this).children('div').stop().animate({
+					scrollTop: scrollHeight
+				}, timer, 'linear', function () {
+					$(this).stop().animate({
+						scrollTop: 0
+					}, timer, 'linear');
+				});
 			}
-			$clickBox.find('.pop-con-box').scrollTop(0);
-			setTimeout(function(){
-				mockupScrolling($clickBox);
-			}, 500);
+		});
+	};
+
+	const envelope = document.querySelector('.env-box');
+	if (envelope) {
+		const opener = envelope.closest('.open-env');
+		const popup = document.querySelector('.contact-popup-outer');
+		const info = popup.querySelector('.contact-info');
+		const close = popup.querySelector('.btn-popup-close');
+		let openTimer;
+		envelope.classList.add('alarm');
+
+		opener.addEventListener('click', function (event) {
+			event.preventDefault();
+			opener.closest('.env-outer').dataset.emails = '0';
+			envelope.classList.remove('alarm');
+			envelope.classList.add('open');
+			clearTimeout(openTimer);
+			openTimer = setTimeout(function () {
+				popup.showModal();
+				document.body.classList.add('over-hidden');
+				info.classList.add('on');
+				close.focus();
+			}, reducedMotion.matches ? 0 : 1000);
 		});
 
-		function mockupScrolling(param) {
-			var $box = param;
-			var moImgHeight = $box.find('.pop-img-box .mo img').height();
-			var calcMoHeight = Math.ceil(moImgHeight / 100) * 100;
-			//var timer = 2000;
-			var timer = parseInt(calcMoHeight * 2.25);
-
-			$box.find('.pop-img-box > div').each(function () {
-				var boxHeight = $(this).height();
-				var imgHeight = $(this).find('img').height();
-				var scrollHeight = imgHeight - boxHeight;
-
-				if (!$box.hasClass('open')) {
-					$(this).children('div').finish();
-					$(this).children('div').scrollTop(0);
-				} else {
-					$(this).children('div').stop().animate({
-						scrollTop: scrollHeight
-					}, timer, 'linear', function () {
-						$(this).stop().animate({
-							scrollTop: 0
-						}, timer, 'linear');
-					});
-				}
-			});
-		};
-	}
-
-	// CONTACT
-	if ($('#wrap').has('#contact').length > 0) {
-		$('.env-box').addClass('alarm');
-
-		$('.open-env').on('click', function () {
-			var counter = parseInt($('.env-outer').data('emails'));
-			counter = counter > 0 ? counter - 1 : counter;
-
-			$('.env-outer').attr('data-emails', counter);
-			$('.env-box').removeClass('alarm').addClass('open');
-			$('.contact-popup-outer').delay(1000).fadeIn(300);
-			setTimeout(function () {
-				$('.contact-info').addClass('on');
-			}, 1300);
-		});
-
-		$('.btn-popup-close').on('click', function () {
-			$('.contact-popup-outer').fadeOut(200);
-			$('.env-box').removeClass('open');
-			$('.contact-info').removeClass('on');
-		});
-	}
-
-	// ESC키로 팝업 닫기
-	$(document).keydown(function (e) {
-		if (e.keyCode == 27 || e.which == 27) {
-			$('.btn-popup-close').trigger('click');
+		function closeContact() {
+			clearTimeout(openTimer);
+			document.body.classList.remove('over-hidden');
+			envelope.classList.remove('open');
+			info.classList.remove('on');
+			opener.focus();
 		}
-	});
 
+		close.addEventListener('click', function () { popup.close(); });
+		popup.addEventListener('keydown', keepFocusInDialog);
+		popup.addEventListener('close', closeContact);
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape' && !popup.open && envelope.classList.contains('open')) closeContact();
+		});
+	}
 });
