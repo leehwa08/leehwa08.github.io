@@ -1,21 +1,15 @@
 <!DOCTYPE html>
-<html lang="ko" class="no-script">
+<html lang="ko">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 	<link rel="shortcut icon" href="img/favicon.ico" />
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css"/>
-	<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" href="css/reset.css">
 	<link rel="stylesheet" type="text/css" href="css/common.css">
-	<link rel="stylesheet" type="text/css" href="css/style.css">
-	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/prefixfree/1.0.7/prefixfree.min.js">
-	</script>
-	<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.js"></script>
-	<script src="http://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-	<script type="text/javascript" src="js/script.js"></script>
+	<link rel="stylesheet" type="text/css" href="css/style.css?v=home-featured">
+	<script defer src="https://code.jquery.com/jquery-1.11.3.js"></script>
+	<script defer src="js/script.js?v=menu-en"></script>
 	<title>이화 | Portfolio</title>
 </head>
 <body data-page-name="WORKS">
@@ -32,35 +26,19 @@
 				<h1><a href="index.html" title="바로가기"><span>LEE HWA</span></a></h1>
 			</div>
 			<div class="top-box">
-				<button type="button" class="btn-menu">
+				<button type="button" class="btn-menu" aria-label="Open menu" aria-expanded="false" aria-controls="gnb">
 					<i class="rotate left"></i>
 					<i class="rotate right"></i>
 					<i></i>
 				</button>
-				<div class="gnb-box" id="gnb" tabindex="1">
+				<nav class="gnb-box" id="gnb" aria-label="Main menu">
 					<ul>
-						<li>
-							<a href="index.html" title="바로가기">
-								<span>HOME</span>
-							</a>
-						</li>
-						<li>
-							<a href="about.html" title="바로가기">
-								<span>ABOUT ME</span>
-							</a>
-						</li>
-						<li>
-							<a href="work.html" title="바로가기">
-								<span>WORKS</span>
-							</a>
-						</li>
-						<li>
-							<a href="contact.html" title="바로가기">
-								<span>CONTACT</span>
-							</a>
-						</li>
+						<li><a href="index.html"><span>Home</span></a></li>
+						<li><a href="work.html" class="active" aria-current="page"><span>Works</span></a></li>
+						<li><a href="about.html"><span>Career</span></a></li>
+						<li><a href="contact.html"><span>Contact</span></a></li>
 					</ul>
-				</div>
+				</nav>
 			</div>
 		</header>
 		<div id="container">
@@ -70,26 +48,27 @@
 					<div class="con-box">
 						<div class="inner-box">
 							<div class="work-con-box">
-								<ul>
+								<h3 id="featured-projects">대표 프로젝트</h3>
+								<ul class="featured-projects" aria-labelledby="featured-projects">
 									<li><!--KB-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-kb.png" alt="KB금융그룹">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>프리랜서</span><span>SM</span></p>
-													<p class="title">KB금융그룹 통합협업툴</p>
-													<p class="txt">KB 금융그룹 통합협업툴 SM사업 퍼블리싱</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" id="project-kb" aria-haspopup="dialog" aria-controls="project-1">
+											<span class="logo-box">
+												<img src="./img/logo/logo-kb.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>프리랜서</span><span>SM</span></span>
+													<span class="title">KB금융그룹 통합협업툴</span>
+													<span class="txt">협업툴 UI 운영 및 개선</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-1" aria-labelledby="project-title-1">
 											<div>
 												<div class="pop-title-box">
-													<p>KB금융그룹 통합협업툴</p>
+													<p id="project-title-1">KB금융그룹 통합협업툴</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box logo">
 														<div class="pc">
 															<div><img src="./img/logo/logo-kb.png" alt="KB금융그룹"></div>
@@ -103,54 +82,217 @@
 															</div>
 															<div>
 																<h4>역할</h4>
-																<p>퍼블리싱 담당</p>
+																<p>협업툴 UI 운영 및 개선</p>
 															</div>
 															<div>
 																<h4>업무</h4>
 																<ul class="ul-type-dot">
-																	<li>퍼블리싱 관련 유지보수 처리</li>
-																	<li>신규 컨텐츠 구축 시 퍼블리싱 스타일가이드 적용</li>
+																	<li>운영 중인 화면의 퍼블리싱 이슈 대응</li>
+																	<li>신규 화면에 퍼블리싱 스타일가이드 적용</li>
 																</ul>
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
-									<li><!--가톨릭대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-catholic.png" alt="카톨릭대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>템플릿</span><span>반응형</span></p>
-													<p class="title">카톨릭대학교</p>
-													<p class="txt">학과, 부속사이트 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+									<li><!--숭의여대-->
+										<button type="button" class="list-anchor" id="project-soongeui" aria-haspopup="dialog" aria-controls="project-2">
+											<span class="logo-box">
+												<img src="./img/logo/logo-soongeui.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>대표</span><span>템플릿</span><span>반응형</span><span>접근성</span></span>
+													<span class="title">숭의여자대학교</span>
+													<span class="txt">대표·학과·부속사이트 반응형 구축 및 접근성 대응</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-2" aria-labelledby="project-title-2">
 											<div>
 												<div class="pop-title-box">
-													<p>카톨릭대학교</p>
+													<p id="project-title-2">숭의여자대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
-															<div><img src="./img/img-catholic-web.png" alt="카톨릭대학교 웹 화면"></div>
+															<div><img src="./img/img-soongeui-web.png" alt="숭의여자대학교 웹 화면"></div>
 														</div>
 														<div class="mo">
-															<div><img src="./img/img-catholic-mo.png" alt="카톨릭대학교 모바일 화면"></div>
+															<div><img src="./img/img-soongeui-mo.png" alt="숭의여자대학교 모바일 화면"></div>
+														</div>
+													</div>
+													<div class="pop-txt-box">
+														<div class="info-box">
+															<div>
+																<h4>작업기간</h4>
+																<p>2023.05 ~ 2023.12</p>
+															</div>
+															<div>
+																<h4>역할</h4>
+																<p>퍼블리싱 파트 총괄</p>
+															</div>
+															<div>
+																<h4>업무</h4>
+																<ul class="ul-type-dot">
+																	<li>기획, 디자인 담당 외주업체와 퍼블리싱 작업 관련 이슈사항 협의 및 처리</li>
+																	<li>HTML5/CSS3 및 JavaScript를 활용한 반응형 웹 퍼블리싱</li>
+																	<li>대표, 학과 및 부속사이트 리뉴얼 구축</li>
+																	<li>웹 접근성을 고려한 마크업 작성 및 대표 홈페이지 심사 대응</li>
+																	<li>구축 완료 후 사용자 대상 자사 솔루션 교육 진행</li>
+																</ul>
+															</div>
+															<div>
+																<h4>성과</h4>
+																<ul class="ul-type-dot">
+																	<li>프로젝트 기한 준수 및 고객과의 협의를 통한 추가 요구사항 반영</li>
+																	<li>템플릿 4종 퍼블리싱 및 28개 운영사이트 구축 완료</li>
+																	<li>대표 홈페이지 웹접근성 심사 통과</li>
+																</ul>
+															</div>
+															<div>
+																<h4>기여도</h4>
+																<ul class="ul-type-dot">
+																	<li>퍼블리싱 파트 PL 업무 : 약 60%</li>
+																	<li>템플릿 퍼블리싱 : 약 25% (4종 중 1종 퍼블리싱)</li>
+																	<li>운영 사이트 구축 작업 : 약 32% (28개 중 9개 구축)</li>
+																</ul>
+															</div>
+															<div class="link-box">
+																<h4>링크</h4>
+																<a href="https://www.sewu.ac.kr/sewu/main.do" title="새창열림" target="_blank">사이트 바로가기</a>
+																<ul class="ul-type-bar">
+																	<li><a href="https://www.sewu.ac.kr/sewu/index.do" title="새창열림" target="_blank">인트로 페이지</a></li>
+																	<li><a href="https://www.sewu.ac.kr/admission/index.do" title="새창열림" target="_blank">입학안내 홈페이지</a></li>
+																	<li>템플릿 : <a href="https://www.sewu.ac.kr/library/etc/intro.do" title="새창열림" target="_blank">숭의여자대학교 문헌정보학과</a></li>
+																</ul>
+																<p class="mark-p">템플릿은 운영중인 사이트로 대체</p>
+															</div>
+														</div>
+														<div class="navi-box">
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
+														</div>
+													</div>
+												</div>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
+											</div>
+										</dialog>
+									</li>
+									<li><!--이화여대-->
+										<button type="button" class="list-anchor" id="project-ewha" aria-haspopup="dialog" aria-controls="project-3">
+											<span class="logo-box">
+												<img src="./img/logo/logo-ewha.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>템플릿</span><span>반응형</span></span>
+													<span class="title">이화여자대학교</span>
+													<span class="txt">학과·부속기관 CMS 템플릿 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-3" aria-labelledby="project-title-3">
+											<div>
+												<div class="pop-title-box">
+													<p id="project-title-3">이화여자대학교</p>
+												</div>
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
+													<div class="pop-img-box">
+														<div class="pc">
+															<div><img src="./img/img-ewha-web.png" alt="이화여자대학교 웹 화면"></div>
+														</div>
+														<div class="mo">
+															<div><img src="./img/img-ewha-mo.png" alt="이화여자대학교 모바일 화면"></div>
+														</div>
+													</div>
+													<div class="pop-txt-box">
+														<div class="info-box">
+															<div>
+																<h4>작업기간</h4>
+																<p>2022.06 ~ 2023.02</p>
+															</div>
+															<div>
+																<h4>역할</h4>
+																<p>퍼블리싱 파트 총괄</p>
+															</div>
+															<div>
+																<h4>업무</h4>
+																<ul class="ul-type-dot">
+																	<li>기획, 디자인 담당 외주업체와 퍼블리싱 작업 관련 이슈사항 협의 및 처리</li>
+																	<li>HTML5/CSS3 및 JavaScript를 활용한 반응형 웹 퍼블리싱</li>
+																	<li>학과·부속기관 CMS 템플릿 퍼블리싱 및 운영 사이트 구축</li>
+																	<li>구축 완료 후 사용자 대상 자사 솔루션 교육 진행</li>
+																</ul>
+															</div>
+															<div>
+																<h4>성과</h4>
+																<ul class="ul-type-dot">
+																	<li>프로젝트 기한 준수 및 고객과의 협의를 통한 추가 요구사항 반영</li>
+																	<li>템플릿 15종 퍼블리싱 및 47개 운영 사이트 리뉴얼 구축 완료</li>
+																</ul>
+															</div>
+															<div>
+																<h4>기여도</h4>
+																<ul class="ul-type-dot">
+																	<li>퍼블리싱 파트 PL 업무 : 약 90%</li>
+																	<li>템플릿 퍼블리싱 : 약 27% (15종 중 4종 퍼블리싱)</li>
+																	<li>운영 사이트 구축 작업 : 약 21% (47개 중 10개 구축)</li>
+																</ul>
+															</div>
+															<div class="link-box">
+																<h4>링크</h4>
+																<ul class="ul-type-bar">
+																	<li>템플릿 : <a href="https://graduate.ewha.ac.kr/graduate/index.do" title="새창열림" target="_blank">이화여자대학교 대학원</a></li>
+																</ul>
+																<p class="mark-p">템플릿은 운영중인 사이트로 대체</p>
+															</div>
+														</div>
+														<div class="navi-box">
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
+														</div>
+													</div>
+												</div>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
+											</div>
+										</dialog>
+									</li>
+								</ul>
+								<h3>다른 프로젝트</h3>
+								<ul>
+									<li><!--가톨릭대-->
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-4">
+											<span class="logo-box">
+												<img src="./img/logo/logo-catholic.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>템플릿</span><span>반응형</span></span>
+													<span class="title">가톨릭대학교</span>
+													<span class="txt">학과, 부속사이트 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-4" aria-labelledby="project-title-4">
+											<div>
+												<div class="pop-title-box">
+													<p id="project-title-4">가톨릭대학교</p>
+												</div>
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
+													<div class="pop-img-box">
+														<div class="pc">
+															<div><img src="./img/img-catholic-web.png" alt="가톨릭대학교 웹 화면"></div>
+														</div>
+														<div class="mo">
+															<div><img src="./img/img-catholic-mo.png" alt="가톨릭대학교 모바일 화면"></div>
 														</div>
 													</div>
 													<div class="pop-txt-box">
@@ -195,126 +337,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
-									</li>
-									<li><!--숭의여대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-soongeui.png" alt="숭의여자대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>대표</span><span>템플릿</span><span>반응형</span><span>접근성</span></p>
-													<p class="title">숭의여자대학교</p>
-													<p class="txt">대표, 학과 및 부속사이트 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box">
-											<div>
-												<div class="pop-title-box">
-													<p>숭의여자대학교</p>
-												</div>
-												<div class="pop-con-box clearfix">
-													<div class="pop-img-box">
-														<div class="pc">
-															<div><img src="./img/img-soongeui-web.png" alt="숭의여자대학교 웹 화면"></div>
-														</div>
-														<div class="mo">
-															<div><img src="./img/img-soongeui-mo.png" alt="숭의여자대학교 모바일 화면"></div>
-														</div>
-													</div>
-													<div class="pop-txt-box">
-														<div class="info-box">
-															<div>
-																<h4>작업기간</h4>
-																<p>2023.05 ~ 2023.12</p>
-															</div>
-															<div>
-																<h4>역할</h4>
-																<p>퍼블리싱 파트 총괄</p>
-															</div>
-															<div>
-																<h4>업무</h4>
-																<ul class="ul-type-dot">
-																	<li>기획, 디자인 담당 외주업체와 퍼블리싱 작업 관련 이슈사항 협의 및 처리</li>
-																	<li>HTML5/CSS3 및 JavaScript를 활용한 반응형 웹 퍼블리싱</li>
-																	<li>대표, 학과 및 부속사이트 리뉴얼 구축</li>
-																	<li>웹접근성 고려한 코드 작성</li>
-																	<li>구축 완료 후 사용자 대상 자사 솔루션 교육 진행</li>
-																</ol>
-															</div>
-															<div>
-																<h4>성과</h4>
-																<ul class="ul-type-dot">
-																	<li>프로젝트 기한 준수 및 고객과의 협의를 통한 추가 요구사항 반영</li>
-																	<li>템플릿 4종 퍼블리싱 및 28개 운영사이트 구축 완료</li>
-																	<li>대표 홈페이지 웹접근성 심사 통과</li>
-																</ol>
-															</div>
-															<div>
-																<h4>기여도</h4>
-																<ul class="ul-type-dot">
-																	<li>퍼블리싱 파트 PL 업무 : 약 60%</li>
-																	<li>템플릿 퍼블리싱 : 약 25% (4종 중 1종 퍼블리싱)</li>
-																	<li>운영 사이트 구축 작업 : 약 32% (28개 중 9개 구축)</li>
-																</ul>
-															</div>
-															<div class="link-box">
-																<h4>링크</h4>
-																<a href="https://www.sewu.ac.kr/sewu/main.do" title="새창열림" target="_blank">사이트 바로가기</a>
-																<ul class="ul-type-bar">
-																	<li><a href="https://www.sewu.ac.kr/sewu/index.do" title="새창열림" target="_blank">인트로 페이지</a></li>
-																	<li><a href="https://www.sewu.ac.kr/admission/index.do" title="새창열림" target="_blank">입학안내 홈페이지</a></li>
-																	<li>템플릿 : <a href="https://www.sewu.ac.kr/library/etc/intro.do" title="새창열림" target="_blank">숭의여자대학교 문헌정보학과</a></li>
-																</ul>
-																<p class="mark-p">템플릿은 운영중인 사이트로 대체</p>
-															</div>
-														</div>
-														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span
-																	class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span
-																	class="hide">다음</span></button>
-														</div>
-													</div>
-												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
-											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--숙명여대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-sookmyung.png" alt="숙명여자대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>대표</span><span>반응형</span></p>
-													<p class="title">숙명여자대학교</p>
-													<p class="txt">대표 홈페이지 고도화 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-5">
+											<span class="logo-box">
+												<img src="./img/logo/logo-sookmyung.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>대표</span><span>반응형</span></span>
+													<span class="title">숙명여자대학교</span>
+													<span class="txt">대표 홈페이지 고도화 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-5" aria-labelledby="project-title-5">
 											<div>
 												<div class="pop-title-box">
-													<p>숙명여자대학교</p>
+													<p id="project-title-5">숙명여자대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-sookmyung-web.png" alt="숙명여자대학교 웹 화면"></div>
@@ -365,119 +415,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
-									</li>
-									<li><!--이화여대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-ewha.png" alt="이화여자대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>템플릿</span><span>반응형</span></p>
-													<p class="title">이화여자대학교</p>
-													<p class="txt">학과 및 부속기관 홈페이지 개편</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
-											<div>
-												<div class="pop-title-box">
-													<p>이화여자대학교</p>
-												</div>
-												<div class="pop-con-box clearfix">
-													<div class="pop-img-box">
-														<div class="pc">
-															<div><img src="./img/img-ewha-web.png" alt="이화여자대학교 웹 화면"></div>
-														</div>
-														<div class="mo">
-															<div><img src="./img/img-ewha-mo.png" alt="이화여자대학교 모바일 화면"></div>
-														</div>
-													</div>
-													<div class="pop-txt-box">
-														<div class="info-box">
-															<div>
-																<h4>작업기간</h4>
-																<p>2022.06 ~ 2023.02</p>
-															</div>
-															<div>
-																<h4>역할</h4>
-																<p>퍼블리싱 파트 총괄</p>
-															</div>
-															<div>
-																<h4>업무</h4>
-																<ul class="ul-type-dot">
-																	<li>기획, 디자인 담당 외주업체와 퍼블리싱 작업 관련 이슈사항 협의 및 처리</li>
-																	<li>HTML5/CSS3 및 JavaScript를 활용한 반응형 웹 퍼블리싱</li>
-																	<li>학과 및 부속기관 홈페이지 구축 관련 퍼블리싱</li>
-																	<li>구축 완료 후 사용자 대상 자사 솔루션 교육 진행</li>
-																</ul>
-															</div>
-															<div>
-																<h4>성과</h4>
-																<ul class="ul-type-dot">
-																	<li>프로젝트 기한 준수 및 고객과의 협의를 통한 추가 요구사항 반영</li>
-																	<li>템플릿 15종 퍼블리싱 및 47개 운영 사이트 리뉴얼 구축 완료</li>
-																</ul>
-															</div>
-															<div>
-																<h4>기여도</h4>
-																<ul class="ul-type-dot">
-																	<li>퍼블리싱 파트 PL 업무 : 약 90%</li>
-																	<li>템플릿 퍼블리싱 : 약 27% (15종 중 4종 퍼블리싱)</li>
-																	<li>운영 사이트 구축 작업 : 약 21% (47개 중 10개 구축)</li>
-																</ul>
-															</div>
-															<div class="link-box">
-																<h4>링크</h4>
-																<ul class="ul-type-bar">
-																	<li>템플릿 : <a href="https://graduate.ewha.ac.kr/graduate/index.do" title="새창열림" target="_blank">이화여자대학교 대학원</a></li>
-																</ul>
-																<p class="mark-p">템플릿은 운영중인 사이트로 대체</p>
-															</div>
-														</div>
-														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
-														</div>
-													</div>
-												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
-											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--부천대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-bucheon.png" alt="부천대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>대표</span><span>반응형</span></p>
-													<p class="title">부천대학교</p>
-													<p class="txt">대표 홈페이지 개편</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-6">
+											<span class="logo-box">
+												<img src="./img/logo/logo-bucheon.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>대표</span><span>반응형</span></span>
+													<span class="title">부천대학교</span>
+													<span class="txt">대표 홈페이지 개편</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-6" aria-labelledby="project-title-6">
 											<div>
 												<div class="pop-title-box">
-													<p>부천대학교</p>
+													<p id="project-title-6">부천대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-bucheon-web.png" alt="부천대학교 웹 화면"></div>
@@ -529,37 +494,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--세종사이버대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-sejongcu.png" alt="세종사이버대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>외주작업지원</span><span>반응형</span></p>
-													<p class="title">세종사이버대학교</p>
-													<p class="txt">홈페이지 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-7">
+											<span class="logo-box">
+												<img src="./img/logo/logo-sejongcu.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>외주작업지원</span><span>반응형</span></span>
+													<span class="title">세종사이버대학교</span>
+													<span class="txt">홈페이지 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-7" aria-labelledby="project-title-7">
 											<div>
 												<div class="pop-title-box">
-													<p>세종사이버대학교</p>
+													<p id="project-title-7">세종사이버대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box logo">
 														<div class="pc">
 															<div><img src="./img/logo/logo-sejongcu.png" alt="세종사이버대학교"></div>
@@ -613,37 +575,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--강원대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-knu.png" alt="강원대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>템플릿</span><span>반응형</span></p>
-													<p class="title">강원대학교</p>
-													<p class="txt">학과, 부속사이트 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-8">
+											<span class="logo-box">
+												<img src="./img/logo/logo-knu.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>템플릿</span><span>반응형</span></span>
+													<span class="title">강원대학교</span>
+													<span class="txt">학과, 부속사이트 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-8" aria-labelledby="project-title-8">
 											<div>
 												<div class="pop-title-box">
-													<p>강원대학교</p>
+													<p id="project-title-8">강원대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-knu-web.png" alt="강원대학교 웹 화면"></div>
@@ -696,37 +655,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--춘천교대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-cnue.png" alt="춘천교육대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>템플릿</span><span>반응형</span></p>
-													<p class="title">춘천교육대학교</p>
-													<p class="txt">학과, 부속사이트 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-9">
+											<span class="logo-box">
+												<img src="./img/logo/logo-cnue.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>템플릿</span><span>반응형</span></span>
+													<span class="title">춘천교육대학교</span>
+													<span class="txt">학과, 부속사이트 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-9" aria-labelledby="project-title-9">
 											<div>
 												<div class="pop-title-box">
-													<p>춘천교육대학교</p>
+													<p id="project-title-9">춘천교육대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-cnue-web.png" alt="춘천교육대학교 웹 화면"></div>
@@ -779,37 +735,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--한체대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-knsu.png" alt="한국체육대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>템플릿</span><span>반응형</span></p>
-													<p class="title">한국체육대학교</p>
-													<p class="txt">홈페이지 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-10">
+											<span class="logo-box">
+												<img src="./img/logo/logo-knsu.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>템플릿</span><span>반응형</span></span>
+													<span class="title">한국체육대학교</span>
+													<span class="txt">홈페이지 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-10" aria-labelledby="project-title-10">
 											<div>
 												<div class="pop-title-box">
-													<p>한국체육대학교</p>
+													<p id="project-title-10">한국체육대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-knsu-web.png" alt="한국체육대학교 웹 화면"></div>
@@ -858,37 +811,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--부산기보-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-kibo.png" alt="부산기술보증기금">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>외주작업지원</span></p>
-													<p class="title">부산기술보증기금</p>
-													<p class="txt">홈페이지 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-11">
+											<span class="logo-box">
+												<img src="./img/logo/logo-kibo.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>외주작업지원</span></span>
+													<span class="title">부산기술보증기금</span>
+													<span class="txt">홈페이지 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-11" aria-labelledby="project-title-11">
 											<div>
 												<div class="pop-title-box">
-													<p>부산기술보증기금</p>
+													<p id="project-title-11">부산기술보증기금</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box logo">
 														<div class="pc">
 															<div><img src="./img/logo/logo-kibo.png" alt="부산기술보증기금"></div>
@@ -923,37 +873,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--국무조정실-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-opm.png" alt="국무조정실">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>대표</span><span>반응형</span><span>접근성</span></p>
-													<p class="title">국무조정실</p>
-													<p class="txt">메인페이지 개편</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-12">
+											<span class="logo-box">
+												<img src="./img/logo/logo-opm.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>대표</span><span>반응형</span><span>접근성</span></span>
+													<span class="title">국무조정실</span>
+													<span class="txt">메인페이지 개편</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-12" aria-labelledby="project-title-12">
 											<div>
 												<div class="pop-title-box">
-													<p>국무조정실</p>
+													<p id="project-title-12">국무조정실</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-opm-web.png" alt="국무조정실 웹 화면"></div>
@@ -994,38 +941,35 @@
 																<a href="https://www.opm.go.kr/opm/index.do" title="새창열림" target="_blank">사이트 바로가기</a>
 															</div>
 															<div class="navi-box">
-																<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-																<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+																<button type="button" class="btn-popup-prev">이전</button>
+																<button type="button" class="btn-popup-next">다음</button>
 															</div>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--인제대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-inje.png" alt="인제대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>템플릿</span><span>반응형</span></p>
-													<p class="title">인제대학교</p>
-													<p class="txt">학과, 부속사이트 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-13">
+											<span class="logo-box">
+												<img src="./img/logo/logo-inje.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>템플릿</span><span>반응형</span></span>
+													<span class="title">인제대학교</span>
+													<span class="txt">학과, 부속사이트 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-13" aria-labelledby="project-title-13">
 											<div>
 												<div class="pop-title-box">
-													<p>인제대학교</p>
+													<p id="project-title-13">인제대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-inje-web.png" alt="인제대학교 웹 화면"></div>
@@ -1070,37 +1014,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--전주대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-jj.png" alt="전주대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>대표</span><span>템플릿</span><span>반응형</span></p>
-													<p class="title">전주대학교</p>
-													<p class="txt">대표 홈페이지 및 부속사이트 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-14">
+											<span class="logo-box">
+												<img src="./img/logo/logo-jj.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>대표</span><span>템플릿</span><span>반응형</span></span>
+													<span class="title">전주대학교</span>
+													<span class="txt">대표 홈페이지 및 부속사이트 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-14" aria-labelledby="project-title-14">
 											<div>
 												<div class="pop-title-box">
-													<p>전주대학교</p>
+													<p id="project-title-14">전주대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-jj-web.png" alt="전주대학교 웹 화면"></div>
@@ -1146,37 +1087,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--연세대학교 기술지주회사-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-ysholdings.gif" alt="연세대학교 기술지주회사">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>대표</span><span>반응형</span></p>
-													<p class="title">연세대학교 기술지주회사</p>
-													<p class="txt">홈페이지 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-15">
+											<span class="logo-box">
+												<img src="./img/logo/logo-ysholdings.gif" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>대표</span><span>반응형</span></span>
+													<span class="title">연세대학교 기술지주회사</span>
+													<span class="txt">홈페이지 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-15" aria-labelledby="project-title-15">
 											<div>
 												<div class="pop-title-box">
-													<p>연세대학교 기술지주회사</p>
+													<p id="project-title-15">연세대학교 기술지주회사</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-ysholdings-web.png" alt="연세대학교 기술지주회사 웹 화면"></div>
@@ -1218,37 +1156,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--한림대-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-hallym.png" alt="한림대학교">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>템플릿</span><span>반응형</span></p>
-													<p class="title">한림대학교</p>
-													<p class="txt">학과, 부속사이트 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-16">
+											<span class="logo-box">
+												<img src="./img/logo/logo-hallym.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>템플릿</span><span>반응형</span></span>
+													<span class="title">한림대학교</span>
+													<span class="txt">학과, 부속사이트 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-16" aria-labelledby="project-title-16">
 											<div>
 												<div class="pop-title-box">
-													<p>한림대학교</p>
+													<p id="project-title-16">한림대학교</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-hallym-web.png" alt="한림대학교 웹 화면"></div>
@@ -1293,37 +1228,34 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 									<li><!--건설공제조합-->
-										<a href="#a" title="바로가기" class="list-anchor">
-											<div class="logo-box">
-												<img src="./img/logo/logo-cgbest.png" alt="건설공제조합">
-											</div>
-											<div class="txt-box">
-												<div>
-													<p class="cate"><span>대표</span><span>반응형</span></p>
-													<p class="title">건설공제조합(파견)</p>
-													<p class="txt">홈페이지 리뉴얼 구축</p>
-												</div>
-											</div>
-										</a>
-										<div class="popup-box last" style="display: none;">
+										<button type="button" class="list-anchor" aria-haspopup="dialog" aria-controls="project-17">
+											<span class="logo-box">
+												<img src="./img/logo/logo-cgbest.png" alt="">
+											</span>
+											<span class="txt-box">
+												<span>
+													<span class="cate"><span>대표</span><span>반응형</span></span>
+													<span class="title">건설공제조합(파견)</span>
+													<span class="txt">홈페이지 리뉴얼 구축</span>
+												</span>
+											</span>
+										</button>
+										<dialog class="popup-box" id="project-17" aria-labelledby="project-title-17">
 											<div>
 												<div class="pop-title-box">
-													<p>건설공제조합(파견)</p>
+													<p id="project-title-17">건설공제조합(파견)</p>
 												</div>
-												<div class="pop-con-box clearfix">
+												<div class="pop-con-box clearfix" tabindex="0" aria-label="프로젝트 상세 내용">
 													<div class="pop-img-box">
 														<div class="pc">
 															<div><img src="./img/img-cgbest-web.png" alt="건설공제조합 웹 화면"></div>
@@ -1367,17 +1299,14 @@
 															</div>
 														</div>
 														<div class="navi-box">
-															<button type="button" class="btn-popup-prev"><i class="fas fa-angle-left"></i><span class="hide">이전</span></button>
-															<button type="button" class="btn-popup-next"><i class="fas fa-angle-right"></i><span class="hide">다음</span></button>
+															<button type="button" class="btn-popup-prev">이전</button>
+															<button type="button" class="btn-popup-next">다음</button>
 														</div>
 													</div>
 												</div>
-												<button type="button" class="btn-popup-close">
-													<i class="far fa-times-circle"></i>
-													<span class="hide">팝업 닫기</span>
-												</button>
+												<button type="button" class="btn-popup-close" autofocus>닫기</button>
 											</div>
-										</div>
+										</dialog>
 									</li>
 								</ul>
 							</div>
